@@ -2,7 +2,7 @@ const jsonServer = require('json-server');
 const path = require('path');
 const server = jsonServer.create();
 const router = jsonServer.router(path.join(__dirname, 'info.json'));
-const middlewares = jsonServer.defaults();
+const middlewares = jsonServer.defaults({ readOnly: true });
 
 // Configurar CORS
 server.use((req, res, next) => {

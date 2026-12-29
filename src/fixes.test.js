@@ -5,6 +5,7 @@ import BackToTop from './components/BackToTop';
 import NewsPostItem from './components/NewsPostItem';
 import SearchBar from './components/SearchBar';
 import { news } from '../api/info.json';
+import { routes } from '../vercel.json';
 
 test('searching does not leave the page', () => {
   render(<SearchBar />);
@@ -40,6 +41,9 @@ test('every news photo is a file that gets published', () => {
     const { unmount } = render(<NewsPostItem item={item} />);
     const url = screen.getByAltText(item.title).getAttribute('src');
     expect(fs.existsSync(path.join(__dirname, '../public', url))).toBe(true);
+    // Vercel stops at the first match: a route before the files would hide the photo
+    const first = routes.find(route => route.handle === 'filesystem' || new RegExp(`^${route.src}$`).test(url));
+    expect(first).toEqual({ handle: 'filesystem' });
     unmount();
   }
 });

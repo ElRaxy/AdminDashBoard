@@ -13,6 +13,7 @@ function RecentSales() {
 
     const fetchItems = async () => {
         const response = await fetch(`${config.apiUrl}/recentorders`)
+        if (!response.ok) return
         const data = await response.json()
         setItems(data)
     }

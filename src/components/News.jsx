@@ -33,7 +33,7 @@ function News() {
     }, [])
 
     return (
-        <div className='card'>
+        <div className='card' id="news-updates">
             <CardFilter filterChange={handleFilterChange} />
             <div className="card-body pb-0">
                 <h5 className="card-title">
