@@ -12,17 +12,14 @@ function BackToTop() {
     // Efecto para manejar el evento de scroll
     useEffect(() => {
         // Añadir el listener para el evento scroll
-        window.addEventListener('scroll', () => {
-            setScroll(window.scrollY)
-        })
+        const handleScroll = () => setScroll(window.scrollY)
+        window.addEventListener('scroll', handleScroll)
         
         // Limpieza del efecto al desmontar el componente
         return () => {
-            window.removeEventListener('scroll', () => {
-                setScroll(window.scrollY)
-            })
+            window.removeEventListener('scroll', handleScroll)
         }
-    }, [scroll])
+    }, [])
 
     /**
      * Maneja el evento de clic para volver al inicio de la página

@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import config from '../config'
 
 function NewsPostItem({ item }) {
   /**
@@ -20,7 +19,7 @@ function NewsPostItem({ item }) {
   // Construir la URL de la imagen
   const imageUrl = item.img.startsWith('http') 
     ? item.img 
-    : `${config.apiUrl}${item.img}`;
+    : `${process.env.PUBLIC_URL}${item.img}`;
 
   return (
     <div className="post-item clearfix">

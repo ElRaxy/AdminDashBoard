@@ -8,7 +8,7 @@ import '../css/searchBar.css'
 function SearchBar({ isVisible }) {
   return (
     <div className={`search-bar ${isVisible ? 'search-bar-show' : ''}`}>
-        <form className='search-form d-flex align-items-center' method='POST' action="#">
+        <form className='search-form d-flex align-items-center' onSubmit={event => event.preventDefault()}>
             <input 
               type="text" 
               name="query" 

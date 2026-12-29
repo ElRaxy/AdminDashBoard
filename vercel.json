@@ -19,10 +19,6 @@
       "dest": "api/middleware.js"
     },
     {
-      "src": "/img/(.*)",
-      "dest": "/api/img/$1"
-    },
-    {
       "handle": "filesystem"
     },
     {
