@@ -16,4 +16,4 @@ The panel opens on `http://localhost:3000` and the mock API runs on `http://loca
 - Charts: ApexCharts and ECharts.
 - Mock API: json-server.
 - Only the dashboard screen exists. The other entries in the side menu are placeholders.
-- There are no tests of its own yet; the one in `src` is the Create React App template.
+- Tests: `npm test`.
